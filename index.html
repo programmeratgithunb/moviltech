@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Móviltech Nicaragua | Premium Catalog</title>
+    <style>
+        /* Multi-Theme Matrix Configuration */
+        :root {
+            --bg: #090a0f;
+            --card-bg: #12141c;
+            --border: #1e293b;
+            --text: #f8fafc;
+            --accent: #00ffcc;
+            --gradient: linear-gradient(180deg, #1a1d29, #090a0f);
+        }
+
+        [data-theme="light"] {
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --accent: #2563eb;
+            --gradient: linear-gradient(180deg, #e2e8f0, #f1f5f9);
+        }
+
+        [data-theme="ash"] {
+            --bg: #292d3e;
+            --card-bg: #3b3f58;
+            --border: #4e5270;
+            --text: #eeffff;
+            --accent: #ffcb6b;
+            --gradient: linear-gradient(180deg, #34384e, #292d3e);
+        }
+
+        [data-theme="merge"] {
+            --bg: #0b0314;
+            --card-bg: #16072b;
+            --border: #44148c;
+            --text: #fdfaee;
+            --accent: #ff007f;
+            --gradient: linear-gradient(135deg, #2c0854 0%, #0b0314 100%);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: all 0.3s ease; }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+        
+        /* Theme Selector Bar */
+        .theme-selector { display: flex; gap: 8px; margin-top: 15px; background: rgba(255,255,255,0.05); padding: 6px; border-radius: 30px; }
+        .theme-btn { border: none; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer; background: transparent; color: var(--text); }
+        .theme-btn.active { background: var(--accent); color: #000; }
+
+        .hero { width: 100%; padding: 30px 20px 15px; text-align: center; background: var(--gradient); }
+        .logo { width: 85%; max-width: 240px; border-radius: 12px; }
+        
+        .catalog { width: 100%; max-width: 550px; padding: 20px; display: grid; gap: 20px; }
+        .product-card { background: var(--card-bg); border-radius: 24px; border: 1px solid var(--border); overflow: hidden; padding: 20px; }
+        
+        /* Interactive Expandable Design */
+        details { width: 100%; }
+        summary { font-size: 1.2rem; font-weight: 700; color: var(--accent); list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '➔'; font-size: 0.9rem; transform: rotate(90deg); transition: transform 0.3s; }
+        details[open] summary::after { transform: rotate(-90deg); }
+        
+        .subtitle { font-size: 0.95rem; opacity: 0.8; margin-top: 4px; margin-bottom: 15px; }
+        .specs-list { list-style: none; margin: 15px 0; font-size: 0.95rem; border-top: 1px dashed var(--border); padding-top: 15px; }
+        .specs-list li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        
+        .price-tag { font-size: 1.6rem; font-weight: 800; color: var(--text); margin: 15px 0; display: inline-block; }
+        .btn { display: block; width: 100%; padding: 16px; border-radius: 16px; text-decoration: none; font-weight: 700; color: white; text-align: center; font-size: 1.05rem; background: #25d366; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2); }
+        .footer { padding: 30px 20px; color: var(--text); opacity: 0.6; font-size: 0.85rem; text-align: center; width: 100%; max-width: 550px; border-top: 1px solid var(--border); margin-top: auto; }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <img src="IMG-20260624-WA0006.jpg" alt="Móviltech Logo" class="logo">
+        <div class="theme-selector">
+            <button class="theme-btn active" onclick="setTheme('dark', this)">Dark</button>
+            <button class="theme-btn" onclick="setTheme('light', this)">Light</button>
+            <button class="theme-btn" onclick="setTheme('ash', this)">Ash</button>
+            <button class="theme-btn" onclick="setTheme('merge', this)">Merge</button>
+        </div>
+    </div>
+    
+    <div class="catalog">
+        <!-- PRODUCT 1: SAMSUNG NOTE 10+ -->
+        <div class="product-card">
+            <details open>
+                <summary>📱 Samsung Note 10+</summary>
+                <p class="subtitle">256GB | 12GB RAM</p>
+                <ul class="specs-list">
+                    <li>✨ Equipo en excelente estado, totalmente impecable</li>
+                    <li>🔋 Batería al 100% con duración de todo el día</li>
+                    <li>📶 Conectividad 5G rápida y estable</li>
+                    <li>✅ Sin fallas ni detalles técnicos</li>
+                    <li>📦 Incluye cargador original</li>
+                    <li>🚚 Envío disponible a domicilio</li>
+                    <li>⚠️ Unidades limitadas — orden de llegada</li>
+                </ul>
+                <div class="price-tag">C$5,000</div>
+                <a href="https://wa.me/message/ARFM4SLKBLKBL1" class="btn">Comprar en WhatsApp</a>
+            </details>
+        </div>
+
+        <!-- PRODUCT 2: IPHONE 11 -->
+        <div class="product-card">
+            <details>
+                <summary>📱 iPhone 11</summary>
+                <p class="subtitle">256GB</p>
+                <ul class="specs-list">
+                    <li>✨ Equipo en excelente estado, totalmente impecable</li>
+                    <li>🔋 Batería al 100% con duración de todo el día</li>
+                    <li>📶 Conectividad 5G rápida y estable</li>
+                    <li>✅ Sin fallas ni detalles técnicos</li>
+                    <li>📦 Incluye cargador original</li>
+                    <li>🚚 Envío disponible a domicilio</li>
+                    <li>⚠️ Unidades limitadas — orden de llegada</li>
+                </ul>
+                <div class="price-tag">C$6,000</div>
+                <a href="https://wa.me/message/ARFM4SLKBLKBL1" class="btn">Comprar en WhatsApp</a>
+            </details>
+        </div>
+
+        <!-- PRODUCT 3: GALAXY S22 ULTRA -->
+        <div class="product-card">
+            <details>
+                <summary>📱 Samsung Galaxy S22 Ultra</summary>
+                <p class="subtitle">256GB | 12GB RAM</p>
+                <ul class="specs-list">
+                    <li>✨ Equipo en excelente estado, totalmente impecable</li>
+                    <li>🔋 Batería al 100% con duración de todo el día</li>
+                    <li>📶 Conectividad 5G rápida y estable</li>
+                    <li>✅ Sin fallas ni detalles técnicos</li>
+                    <li>📦 Incluye cargador original</li>
+                    <li>🚚 Envío disponible a domicilio</li>
+                    <li>⚠️ Unidades limitadas — orden de llegada</li>
+                </ul>
+                <div class="price-tag">C$10,000</div>
+                <a href="https://wa.me/message/ARFM4SLKBLKBL1" class="btn">Comprar en WhatsApp</a>
+            </details>
+        </div>
+
+        <!-- PRODUCT 4: GALAXY NOTE 20 ULTRA -->
+        <div class="product-card">
+            <details>
+                <summary>📱 Samsung Galaxy Note 20 Ultra</summary>
+                <p class="subtitle">256GB | 12GB RAM</p>
+                <ul class="specs-list">
+                    <li>✨ Equipo en excelente estado, totalmente impecable</li>
+                    <li>🔋 Batería al 100% con duración de todo el día</li>
+                    <li>📶 Conectividad 5G rápida y estable</li>
+                    <li>✅ Sin fallas ni detalles técnicos</li>
+                    <li>📦 Incluye cargador original</li>
+                    <li>🚚 Envío disponible a domicilio</li>
+                    <li>⚠️ Unidades limitadas — orden de llegada</li>
+                </ul>
+                <div class="price-tag">C$7,500</div>
+                <a href="https://wa.me/message/ARFM4SLKBLKBL1" class="btn">Comprar en WhatsApp</a>
+            </details>
+        </div>
+
+        <!-- PRODUCT 5: GALAXY S21 ULTRA -->
+        <div class="product-card">
+            <details>
+                <summary>📱 Samsung Galaxy S21 Ultra</summary>
+                <p class="subtitle">256GB | 12GB RAM</p>
+                <ul class="specs-list">
+                    <li>✨ Equipo en excelente estado, totalmente impecable</li>
+                    <li>🔋 Batería al 100% con duración de todo el día</li>
+                    <li>📶 Conectividad 5G rápida y estable</li>
+                    <li>✅ Sin fallas ni detalles técnicos</li>
+                    <li>📦 Incluye cargador original</li>
+                    <li>🚚 Envío disponible a domicilio</li>
+                    <li>⚠️ Unidades limitadas — orden de llegada</li>
+                </ul>
+                <div class="price-tag">C$9,000</div>
+                <a href="https://wa.me/message/ARFM4SLKBLKBL1" class="btn">Comprar en WhatsApp</a>
+            </details>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>📍 Managua, Nicaragua</p>
+        <p style="margin-top: 5px;">✉️ moviltechniccaragua@gmail.com</p>
+    </div>
+
+    <script>
+        function setTheme(themeName, btnElement) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+        }
+    </script>
+</body>
+</html>
